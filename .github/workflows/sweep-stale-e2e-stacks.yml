@@ -41,6 +41,7 @@ concurrency:
 
 jobs:
   sweep:
+    if: github.repository == 'aws-powertools/powertools-lambda-typescript'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     environment: e2e-tests
@@ -124,7 +125,7 @@ jobs:
 
   notify:
     needs: sweep
-    if: always() && needs.sweep.outputs.dry_run == 'false'
+    if: always() && needs.sweep.result != 'skipped' && needs.sweep.outputs.dry_run == 'false'
     runs-on: ubuntu-latest
     permissions:
       contents: read
